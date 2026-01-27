@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Publica una story sobre este lugar y desbloquea tu recompensa.">
+    <title>Shout - Una story. Una recompensa. Punto.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Carousel Section -->
+        <div class="carousel-wrapper">
+            <div class="carousel-container" id="carousel">
+                <div class="carousel-slide">
+                    <img src="assets/carousel1.png" alt="User story 1" class="carousel-image">
+                </div>
+                <div class="carousel-slide">
+                    <img src="assets/carousel2.png" alt="User story 2" class="carousel-image">
+                </div>
+                <div class="carousel-slide">
+                    <img src="assets/carousel3.png" alt="User story 3" class="carousel-image">
+                </div>
+                <div class="carousel-slide">
+                    <img src="assets/carousel1.png" alt="User story 1" class="carousel-image">
+                </div>
+                <div class="carousel-slide">
+                    <img src="assets/carousel2.png" alt="User story 2" class="carousel-image">
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Content Section -->
+        <div class="content">
+            <!-- Logo -->
+            <div class="logo-container">
+                <img src="assets/logo.svg" alt="Shout logo" class="logo-icon">
+            </div>
+
+            <!-- Brand Name -->
+            <h1 class="brand-name">Shout</h1>
+
+            <!-- Tagline -->
+            <h2 class="tagline">Una story. Una recompensa. Punto.</h2>
+
+            <!-- Description -->
+            <p class="description">
+                Publica una story sobre este lugar y desbloquea tu recompensa.
+            </p>
+
+            <!-- CTA Button -->
+            <button class="cta-button" onclick="handleMenuClick()">
+                Ir al menú
+            </button>
+
+            <!-- How it works link -->
+            <button class="how-it-works" onclick="handleHowItWorks()">
+                ¿Cómo funciona?
+            </button>
+        </div>
+
+        <!-- Overlay Modal -->
+        <div class="overlay-backdrop" id="overlayBackdrop" onclick="closeOverlay()">
+            <div class="overlay-modal" id="overlayModal" onclick="event.stopPropagation()">
+                <!-- Close Button -->
+                <button class="close-button" onclick="closeOverlay()" aria-label="Close">
+                    <img src="assets/close-icon.svg" alt="Close">
+                </button>
+
+                <!-- Title -->
+                <h2 class="overlay-title">¿Cómo funciona?</h2>
+
+                <!-- Steps -->
+                <div class="overlay-content">
+                    <!-- Step 1 -->
+                    <div class="step">
+                        <span class="step-number">1.</span>
+                        <div class="step-text">
+                            <p class="step-title">Publica una story</p>
+                            <p class="step-description">En Instagram</p>
+                            <p class="step-description">(@ al restaurante con los requerimientos del plato)</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step">
+                        <span class="step-number">2.</span>
+                        <div class="step-text">
+                            <p class="step-title">Recibe validación</p>
+                            <p class="step-description">Recibe un código por WhatsApp para obtener el descuento.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step">
+                        <span class="step-number">3.</span>
+                        <div class="step-text">
+                            <p class="step-title">Recibe tu recompensa</p>
+                            <p class="step-description">Muestra el código y disfruta tu beneficio.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

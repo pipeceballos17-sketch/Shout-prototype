@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger Depot - Menú</title>
+    <link rel="stylesheet" href="burger_depot.css">
+</head>
+
+<body>
+    <div class="screen-container">
+        <!-- Brand Header -->
+        <header class="brand-header">
+            <img src="assets/burger_header.png" alt="Burger Depot" class="header-image">
+        </header>
+
+        <!-- Menu Section -->
+        <div class="menu-content">
+            <h2 class="menu-title">Hamburguesas</h2>
+
+            <!-- Chimi Chimi -->
+            <div class="menu-card card-1">
+                <div class="item-info">
+                    <h3 class="item-name">CHIMI CHIMI</h3>
+                    <p class="item-description">150 Gr de lomo fino picado, queso provolone, cebolla caramelizada,
+                        chimichurri hecho en casa, mayonesa de ajo y pan brioche.</p>
+                    <span class="item-price">47,900</span>
+                </div>
+                <div class="item-image-wrapper">
+                    <img src="assets/burger_chimi.png" alt="Chimi Chimi" class="item-image">
+                </div>
+            </div>
+
+            <!-- Black Tiger -->
+            <div class="menu-card card-2">
+                <div class="item-info">
+                    <h3 class="item-name">Black Tiger - Ganadora Burger Master 2022</h3>
+                    <p class="item-description">Pan de pretzel rasgado por un tigre negro, tres de los mejores cortes de
+                        carne de res, mayonesa de ajo, tocineta ahumada, cebollitas caramelizadas en reducción de vino,
+                        doble queso cheddar y salsa tártara.</p>
+                    <span class="item-price">47,900</span>
+                </div>
+                <div class="item-image-wrapper">
+                    <img src="assets/burger_black_tiger.png" alt="Black Tiger" class="item-image">
+                </div>
+            </div>
+
+            <!-- Chiki Burguer -->
+            <div class="menu-card card-3">
+                <div class="item-info">
+                    <h3 class="item-name">Chiki Burguer</h3>
+                    <p class="item-description">150 g de pollo apanado, acompañada de queso cheddar, bacon, mix de
+                        lechugas, salsa de la casa y pan de papa.</p>
+                    <span class="item-price">47,900</span>
+                </div>
+                <div class="item-image-wrapper">
+                    <img src="assets/burger_chiki.png" alt="Chiki Burguer" class="item-image">
+                </div>
+            </div>
+
+            <!-- Clásica -->
+            <div class="menu-card card-4">
+                <div class="item-info">
+                    <h3 class="item-name">Clásica</h3>
+                    <p class="item-description">125g de carne de la casa, queso cheddar, bacon, mayo relish, mostaza
+                        casera, tomate, lechuga, cebolla morada y pan de papa.</p>
+                    <span class="item-price">27,900</span>
+                </div>
+                <div class="item-image-wrapper">
+                    <img src="assets/burger_clasica.png" alt="Clásica" class="item-image">
+                </div>
+            </div>
+
+            <!-- Bebidas -->
+            <h2 class="menu-title" style="margin-top: 24px;">Bebidas</h2>
+            <div class="beverage-grid">
+                <!-- Agua -->
+                <div class="beverage-card">
+                    <div class="beverage-image-wrapper">
+                        <img src="assets/drink_agua.png" alt="Agua Manantial" class="beverage-image">
+                    </div>
+                    <div class="beverage-meta">
+                        <p class="beverage-name">Agua Manantial</p>
+                        <p class="beverage-price">6,500</p>
+                    </div>
+                </div>
+                <!-- Coca Cola -->
+                <div class="beverage-card">
+                    <div class="beverage-image-wrapper">
+                        <img src="assets/drink_coca_cola.png" alt="Coca Cola" class="beverage-image">
+                    </div>
+                    <div class="beverage-meta">
+                        <p class="beverage-name">Coca Cola</p>
+                        <p class="beverage-price">6,500</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Action Button -->
+            <div class="fab-container">
+                <button class="validate-button" onclick="handleValidate()">
+                    Validar 10% de descuento
+                </button>
+            </div>
+        </div>
+
+        <script>
+            function handleValidate() {
+                console.log('Validar clicked');
+                alert('¡Genial! Tu descuento del 10% ha sido validado. 🍔✨');
+            }
+        </script>
+</body>
+
+</html>

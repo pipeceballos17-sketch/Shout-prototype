@@ -1,0 +1,282 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --brand-red: #D12F2C;
+    --text-primary: #000000;
+    --text-muted: #666666;
+    --bg-light: #F9F9F9;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    padding-bottom: 100px;
+    /* Space for the floating button */
+}
+
+.screen-container {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    position: relative;
+    background: #fff;
+    min-height: 100vh;
+}
+
+/* Header */
+.brand-header {
+    width: 100%;
+    height: 300px;
+    /* Increased height to show tagline */
+    background-color: var(--brand-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.header-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Changed to cover to fill container */
+}
+
+/* Menu Content */
+.menu-content {
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background-color: #f5f5f5;
+}
+
+/* Category Title */
+.menu-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+}
+
+/* Menu Item Card */
+.menu-card {
+    background: #000000;
+    border-radius: 35px;
+    /* Increased for Figma accuracy */
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    min-height: 200px;
+    /* Increased for larger images */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease;
+    position: relative;
+    margin-bottom: 8px;
+}
+
+/* Subtle Top Gradient Glaze */
+.menu-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    /* Taller glaze as seen in Figma */
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.menu-card:active {
+    transform: scale(0.97);
+}
+
+.item-info {
+    flex: 1;
+    /* 1:1 Ratio with image wrapper */
+    padding: 24px 8px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Centered vertically like Figma */
+    color: #ffffff;
+    z-index: 1;
+}
+
+.item-name {
+    font-size: 18px;
+    /* Slightly smaller for better fit */
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.item-description {
+    font-size: 11px;
+    /* Precision tuning */
+    font-weight: 300;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 12px;
+}
+
+.item-price {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.item-image-wrapper {
+    flex: 1.1;
+    /* Larger image area */
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+}
+
+.item-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.4);
+    /* Much more aggressive scaling for "pop" factor */
+}
+
+/* Beverage Grid */
+.beverage-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.beverage-card {
+    background: linear-gradient(180deg, #FFFFFF 0%, #E0E0E0 100%);
+    /* Figma gradient */
+    border-radius: 28px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    height: 240px;
+    /* Taller for Figma match */
+    justify-content: space-between;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.beverage-image-wrapper {
+    width: 100%;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.beverage-image {
+    max-width: 90%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.beverage-meta {
+    width: 100%;
+    text-align: left;
+}
+
+.beverage-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 2px;
+}
+
+.beverage-price {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Floating Action Button (FAB) */
+.fab-container {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 48px);
+    max-width: 382px;
+    z-index: 100;
+}
+
+.validate-button {
+    width: 100%;
+    height: 60px;
+    background: linear-gradient(90deg, #9C3FE4 0%, #FA8E53 100%);
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 18px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 10px 25px rgba(250, 142, 83, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.validate-button:active {
+    transform: scale(0.96);
+    box-shadow: 0 5px 15px rgba(250, 142, 83, 0.2);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.menu-card,
+.beverage-card {
+    animation: fadeInUp 0.6s ease-out backwards;
+}
+
+.card-1 {
+    animation-delay: 0.1s;
+}
+
+.card-2 {
+    animation-delay: 0.2s;
+}
+
+.card-3 {
+    animation-delay: 0.3s;
+}
+
+.card-4 {
+    animation-delay: 0.4s;
+}

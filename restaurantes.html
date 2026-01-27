@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shout - Restaurantes</title>
+    <link rel="stylesheet" href="restaurantes.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <img src="assets/logo.svg" alt="Shout Logo" class="logo-icon">
+            </div>
+            <h1 class="brand-name">Shout</h1>
+        </header>
+
+        <h2 class="title">¿En qué restaurante estás?</h2>
+
+        <div class="restaurant-grid">
+            <button class="restaurant-button btn-burger" onclick="handleRestaurantClick('Burger Depot')">
+                <img src="assets/logo_burger.png" alt="Burger Depot" class="restaurant-logo">
+            </button>
+            <button class="restaurant-button btn-colo" onclick="handleRestaurantClick('Colo Coffee')">
+                <img src="assets/logo_colo.png" alt="Colo Coffee" class="restaurant-logo">
+            </button>
+            <button class="restaurant-button btn-panaderia" onclick="handleRestaurantClick('Panaderia')">
+                <img src="assets/logo_panaderia.png" alt="Panaderia" class="restaurant-logo">
+            </button>
+            <button class="restaurant-button btn-macha" onclick="handleRestaurantClick('Macha')">
+                <img src="assets/logo_macha.png" alt="Macha" class="restaurant-logo">
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function handleRestaurantClick(name) {
+            console.log(`Restaurant clicked: ${name}`);
+            if (name === 'Burger Depot') {
+                window.location.href = 'burger_depot.html';
+            } else {
+                alert(`Has seleccionado: ${name}. ¡Próximamente más detalles! 🍽️`);
+            }
+        }
+    </script>
+</body>
+
+</html>
