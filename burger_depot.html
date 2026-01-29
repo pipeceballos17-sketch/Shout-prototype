@@ -105,11 +105,90 @@
             </div>
         </div>
 
-        <script>
-            function handleValidate() {
-                console.log('Validar clicked');
-                alert('¡Genial! Tu descuento del 10% ha sido validado. 🍔✨');
-            }
+        <!-- Capture Modal -->
+        <div class="modal-overlay" id="captureModal">
+            <div class="modal-container">
+                <h2 class="modal-title">¡Casi listo!</h2>
+                <p class="modal-description">Ingresa tus datos para validar tu Shout y recibir el descuento.</p>
+
+                <div class="data-form-card">
+                    <div class="form-row">
+                        <label class="row-label" for="fullName">Nombre</label>
+                        <input type="text" id="fullName" class="row-input" placeholder="Nombre completo">
+                    </div>
+                    <div class="form-row">
+                        <label class="row-label" for="instaHandle">Instagram</label>
+                        <input type="text" id="instaHandle" class="row-input" placeholder="@">
+                    </div>
+                    <div class="form-row">
+                        <label class="row-label" for="phoneNumber">Número</label>
+                        <input type="tel" id="phoneNumber" class="row-input" placeholder="+57">
+                    </div>
+                    <div class="form-row">
+                        <label class="row-label" for="tableNumber"># de mesa</label>
+                        <input type="text" id="tableNumber" class="row-input" placeholder="1">
+                    </div>
+                </div>
+
+                <button class="submit-button" id="submitShout" style="margin-top: 24px;">Validar Shout</button>
+                <button class="close-modal" onclick="closeModal()">Tal vez más tarde</button>
+            </div>
+        </div>
+
+        <script type="module">
+            import { supabase } from './config.js';
+
+            window.handleValidate = function () {
+                const modal = document.getElementById('captureModal');
+                modal.classList.add('active');
+            };
+
+            window.closeModal = function () {
+                const modal = document.getElementById('captureModal');
+                modal.classList.remove('active');
+            };
+
+            document.getElementById('submitShout').addEventListener('click', async () => {
+                const fullName = document.getElementById('fullName').value;
+                const handle = document.getElementById('instaHandle').value;
+                const phoneNumber = document.getElementById('phoneNumber').value;
+                const tableNumber = document.getElementById('tableNumber').value;
+
+                if (!handle || !fullName) {
+                    alert('Por favor ingresa tu nombre y usuario de Instagram.');
+                    return;
+                }
+
+                const submitBtn = document.getElementById('submitShout');
+                submitBtn.innerText = 'Enviando...';
+                submitBtn.disabled = true;
+
+                try {
+                    const { data, error } = await supabase
+                        .from('user_shouts')
+                        .insert([
+                            {
+                                full_name: fullName,
+                                instagram_handle: handle,
+                                phone_number: phoneNumber,
+                                table_number: tableNumber,
+                                restaurant_name: 'Burger Depot',
+                                plato_shouteado: 'General Burger Master Choice',
+                                status: 'confirmed'
+                            }
+                        ]);
+
+                    if (error) throw error;
+
+                    window.location.href = 'reward.html';
+                } catch (error) {
+                    console.error('Error saving shout:', error);
+                    alert('Hubo un error al registrar tu Shout. Por favor intenta de nuevo.');
+                } finally {
+                    submitBtn.innerText = 'Validar Shout';
+                    submitBtn.disabled = false;
+                }
+            });
         </script>
 </body>
 
